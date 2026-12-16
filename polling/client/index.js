@@ -1,16 +1,25 @@
 (document.addEventListener('DOMContentLoaded', async () => {
-    const INTERVAL = 1000;
+    let shouldPoll = true
     const serverTime = document.getElementById('server-time')
+    const pollTimeBtn = document.getElementById('poll-time')
+    const stopPollTimeBtn = document.getElementById('stop-poll-time')
 
-    const req = await fetch("http://localhost:3000/time")
-    const txt = await req.text()
-    serverTime.setAttribute('datetime', txt)
-    serverTime.textContent = Intl.DateTimeFormat('fr-FR', {dateStyle: 'full', timeStyle: 'full'}).format(txt)
+    pollTimeBtn.addEventListener('click', () => {
+        shouldPoll = true
+        pollTime()
+    })
+    stopPollTimeBtn.addEventListener('click', () => {
+        shouldPoll = false
+    })
 
-    setInterval(async () => {
-        const req = await fetch("http://localhost:3000/time")
-        const txt = await req.text()
-        serverTime.setAttribute('datetime', txt)
-        serverTime.textContent = Intl.DateTimeFormat('fr-FR', {dateStyle: 'full', timeStyle: 'full'}).format(txt)
-    }, INTERVAL)
+    pollTime()
+
+    async function pollTime () {
+        while (shouldPoll) {
+            const req = await fetch("http://localhost:3000/time")
+            const txt = await req.text()
+            serverTime.setAttribute('datetime', txt)
+            serverTime.textContent = Intl.DateTimeFormat('fr-FR', {dateStyle: 'full', timeStyle: 'full'}).format(txt)
+        }
+    }
 }))

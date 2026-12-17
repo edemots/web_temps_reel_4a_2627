@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Laverie de la résidence</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        max-width: 750px;
+        margin: 2rem auto;
+      }
+      td {
+        padding: 0.5rem 1rem 0.5rem 0;
+      }
+      progress {
+        width: 150px;
+      }
+    </style>
+    <!-- à mettre toujours avant le script de la page -->
+    <script src="metrics.js" defer></script>
+    <script src="index.js" defer></script>
+  </head>
+  <body>
+    <h1>Laverie de la résidence</h1>
+
+    <p>
+      <label>Ton code : <input id="code" type="password" inputmode="numeric" maxlength="4" placeholder="4 chiffres"></label>
+      <label>
+        Cycle :
+        <select id="cycle">
+          <option value="rapide">Rapide (15 s)</option>
+          <option value="coton">Coton (25 s)</option>
+          <option value="eco">Éco (50 s)</option>
+        </select>
+      </label>
+    </p>
+    <p><small>Choisis un code pour réserver : il te sera demandé pour récupérer ton linge.</small></p>
+
+    <table>
+      <tbody id="machines"></tbody>
+    </table>
+  </body>
+</html>
